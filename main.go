@@ -1,63 +1,22 @@
 package main
 
 import (
-	"log" 
+	"log"
+	"net/http"
+
 	"github.com/ShashankRaoCoding/kumo/structs/server"
 )
 
 func main() {
-	s, err := server.New()
+	s, err := server.New("127.0.0.1:0") // any free local port
 	if err != nil {
-		log.Println(err.Error()) 
-		return 
+		log.Fatal(err)
 	}
-	log.Println(s.Listener.Addr()) 
-
-	err = s.Start() 
-	if err == nil {
-		return 
+	s.Handle("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("kumo\n"))
+	})
+	log.Println(s.URL())
+	if err := s.Start(); err != nil {
+		log.Fatal(err)
 	}
-	log.Println(err.Error()) 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
