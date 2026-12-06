@@ -1,4 +1,4 @@
-package main database
+package kumo main database
 
 import "database/sql"
 

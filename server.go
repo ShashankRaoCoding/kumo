@@ -1,7 +1,7 @@
 // Package server is kumo's tiny HTTP server, grown a little: a fixed or
 // random local address, Go 1.22 method+path patterns, request logging and
 // a clean shutdown on Ctrl-C.
-package main server
+package kumo main server
 
 import (
 	"context"

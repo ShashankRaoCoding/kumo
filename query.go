@@ -1,4 +1,4 @@
-package main database
+package kumo main database
 
 // Query executes a SQL query against the database.
 func (db *Database) Query(query string) Rows {
