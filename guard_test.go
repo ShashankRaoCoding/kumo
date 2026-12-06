@@ -1,4 +1,4 @@
-package kumo main server
+package kumo 
 
 import (
 	"net/http"
