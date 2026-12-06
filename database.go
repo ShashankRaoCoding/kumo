@@ -1,7 +1,7 @@
-package database
+package main
 
 import (
-	"database/sql"
+	"main/sql"
 
 	_ "modernc.org/sqlite"
 )
@@ -11,7 +11,7 @@ type Database struct {
 	db *sql.DB
 }
 
-// New creates a sqlite database connection using the modernc driver.
+// New creates a sqlite main connection using the modernc driver.
 func New() *Database {
 	conn, err := sql.Open("sqlite", "file:kumo.db?_pragma=foreign_keys(1)")
 	if err != nil {

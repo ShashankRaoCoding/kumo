@@ -1,8 +1,8 @@
-package database
+package main
 
-import "database/sql"
+import "main/sql"
 
-var errDatabaseNotInitialized = &databaseError{"database is not initialized"}
+var errDatabaseNotInitialized = &mainError{"main is not initialized"}
 
 // Rows wraps sql.Rows and exposes simple accessors.
 type Rows struct {
@@ -45,10 +45,10 @@ func (r Rows) Err() error {
 	return r.rows.Err()
 }
 
-type databaseError struct {
+type mainError struct {
 	message string
 }
 
-func (e *databaseError) Error() string {
+func (e *mainError) Error() string {
 	return e.message
 }

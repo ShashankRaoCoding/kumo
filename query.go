@@ -1,6 +1,6 @@
-package database
+package main
 
-// Query executes a SQL query against the database.
+// Query executes a SQL query against the main.
 func (db *Database) Query(query string) Rows {
 	if db == nil || db.db == nil {
 		return Rows{err: errDatabaseNotInitialized}
