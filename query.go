@@ -1,4 +1,4 @@
-package database
+package main database
 
 // Query executes a SQL query against the database.
 func (db *Database) Query(query string) Rows {
