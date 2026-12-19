@@ -1,4 +1,4 @@
-package kumo 
+package kumo
 
 import (
 	"database/sql"
@@ -13,12 +13,26 @@ type Database struct {
 
 // New creates a sqlite database connection using the modernc driver.
 func NewDatabase() *Database {
-	conn, err := sql.Open("sqlite", "file:kumo.db?_pragma=foreign_keys(1)")
+	db, err := Open("kumo.db")
 	if err != nil {
 		panic(err)
 	}
+	return db
+}
 
-	return &Database{db: conn}
+// Open opens (or creates) the sqlite database at path, with foreign keys on
+// and a busy timeout so a second request waits instead of failing.
+func Open(path string) (*Database, error) {
+	conn, err := sql.Open("sqlite", "file:"+path+"?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)")
+	if err != nil {
+		return nil, err
+	}
+	conn.SetMaxOpenConns(1) // sqlite has one writer; one connection keeps it simple
+	if err := conn.Ping(); err != nil {
+		conn.Close()
+		return nil, err
+	}
+	return &Database{db: conn}, nil
 }
 
 // Close closes the underlying DB connection.
